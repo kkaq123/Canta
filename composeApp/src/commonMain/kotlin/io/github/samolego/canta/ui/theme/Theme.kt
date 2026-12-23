@@ -10,8 +10,9 @@ fun CantaTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
-        // Material You colors where the platform has them (Android 12+).
-        colorScheme = dynamicColorScheme(darkTheme = darkTheme),
+        // 小安清理: always use the static emerald scheme instead of
+        // Material You dynamic color, so the brand color stays emerald.
+        colorScheme = if (darkTheme) StaticDarkColorScheme else StaticLightColorScheme,
         typography = Typography,
         content = content
     )

@@ -56,7 +56,7 @@ fun CantaBadge() {
     AppBadgeContent(
         label = APP_NAME.uppercase(),
         icon = Icons.Default.RestoreFromTrash,
-        color = Color.Red.copy(alpha = 0.7f),
+        color = Color(0xFF0B7A55), // 小安清理 emerald badge
     )
 }
 

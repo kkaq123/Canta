@@ -22,7 +22,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.samolego.canta"
+        applicationId = "com.xiaoan.qingli" // 小安清理（开源自用定制，基于 Canta by samolego，LGPL-3.0；namespace 保持上游不变）
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = providers.gradleProperty("version_code").get().toInt()

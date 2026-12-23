@@ -1,6 +1,6 @@
 package io.github.samolego.canta
 
-const val APP_NAME = "Canta"
+const val APP_NAME = "小安清理"
 
-/** Canta's own package; it must never uninstall itself. */
-const val CANTA_PACKAGE_NAME = "io.github.samolego.canta"
+/** 小安清理's own package (custom applicationId); it must never uninstall itself. */
+const val CANTA_PACKAGE_NAME = "com.xiaoan.qingli"

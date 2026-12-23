@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import io.github.samolego.canta.CANTA_PACKAGE_NAME
+import io.github.samolego.canta.data.app.AppBadgeInfo
 import io.github.samolego.canta.data.app.AppInfo
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -46,26 +47,37 @@ fun AppTile(
         alpha = 0.2f
     ),
 ) {
+    // 小安清理: EXPERT / UNSAFE packages get a full-card danger treatment
+    // (red border, pale-red background, red text) so they cannot be missed.
+    // UNSAFE stays un-checkable by default via `enabled` from the caller.
+    val isDangerous = appInfo.badgeInfo == AppBadgeInfo.EXPERT ||
+            appInfo.badgeInfo == AppBadgeInfo.UNSAFE
+    val dangerRed = Color(0xFFD32F2F)
     Card(
         modifier = modifier,
         elevation =
                 CardDefaults.cardElevation(defaultElevation = if (isSelected) 4.dp else 1.dp),
         border =
-                if (showBorder) {
-                    BorderStroke(2.dp, checkedColor)
-                } else null
+                when {
+                    isDangerous -> BorderStroke(2.dp, dangerRed)
+                    showBorder -> BorderStroke(2.dp, checkedColor)
+                    else -> null
+                }
     ) {
         ListItem(
             colors =
                     ListItemDefaults.colors(
                         containerColor =
-                                if (isSelected) {
-                                    checkedBackgroundColor
-                                } else {
-                                    MaterialTheme.colorScheme
+                                when {
+                                    isDangerous -> Color(0xFFFFEBEE)
+                                        .copy(alpha = if (enabled) 1f else 0.6f)
+                                    isSelected -> checkedBackgroundColor
+                                    else -> MaterialTheme.colorScheme
                                         .surface
                                         .copy(alpha = if (enabled) 1f else 0.5f)
-                                }
+                                },
+                        headlineColor = if (isDangerous) dangerRed else Color.Unspecified,
+                        supportingColor = if (isDangerous) dangerRed else Color.Unspecified,
                     ),
             modifier =
                     Modifier.clickable(

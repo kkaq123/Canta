@@ -15,6 +15,8 @@ import io.github.samolego.canta.data.app.AppInfo
 import io.github.samolego.canta.data.app.Filter
 import io.github.samolego.canta.data.bloat.BloatData
 import io.github.samolego.canta.data.bloat.BloatRepository
+import io.github.samolego.canta.data.bloat.CHINESE_BLOAT_LIST
+import io.github.samolego.canta.data.bloat.mergeChineseBloat
 import io.github.samolego.canta.generated.resources.Res
 import io.github.samolego.canta.generated.resources.canta_description
 import io.github.samolego.canta.ui.AppsType
@@ -128,7 +130,15 @@ class AppListViewModel(
         val cantaBloat = BloatData(description = getString(Res.string.canta_description, UAD_CREDIT), badgeInfo = null)
         for (index in _apps.indices) {
             val app = _apps[index]
-            val bloatData = if (app.packageName == CANTA_PACKAGE_NAME) cantaBloat else bloat[app.packageName]
+            // 小安清理: layer the built-in Chinese OEM list over UAD.
+            // mergeChineseBloat never downgrades a UAD EXPERT/UNSAFE level.
+            val bloatData = if (app.packageName == CANTA_PACKAGE_NAME) {
+                cantaBloat
+            } else {
+                val uadData = bloat[app.packageName]
+                val chineseEntry = CHINESE_BLOAT_LIST[app.packageName]
+                if (chineseEntry != null) mergeChineseBloat(uadData, chineseEntry) else uadData
+            }
             if (bloatData != null && bloatData != app.bloatData) _apps[index] = app.copy(bloatData = bloatData)
         }
     }

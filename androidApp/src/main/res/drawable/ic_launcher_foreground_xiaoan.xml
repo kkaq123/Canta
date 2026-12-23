@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 小安清理 launcher foreground: white trash can + gold sparkle -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- handle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M47,31h14v6h-14z" />
+    <!-- lid -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,38h42a2,2 0 0,1 2,2v3h-46v-3a2,2 0 0,1 2,-2z" />
+    <!-- body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,46h32l-3.4,32.2A5,5 0 0,1 61.6,82.7h-15.2a5,5 0 0,1 -5,-4.5z" />
+    <!-- body grooves -->
+    <path
+        android:fillColor="#0B7A55"
+        android:pathData="M48.5,53h3v21h-3z" />
+    <path
+        android:fillColor="#0B7A55"
+        android:pathData="M56.5,53h3v21h-3z" />
+    <!-- gold four-point sparkle -->
+    <path
+        android:fillColor="#F2C94C"
+        android:pathData="M79,16 L81.8,23.2 L89,26 L81.8,28.8 L79,36 L76.2,28.8 L69,26 L76.2,23.2 Z" />
+</vector>
