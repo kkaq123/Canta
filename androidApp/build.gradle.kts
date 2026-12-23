@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -30,6 +31,25 @@ android {
     }
 
     signingConfigs {
+        // 小安清理: fixed debug signing. The debug keystore is stored as
+        // base64 text (debug.keystore.b64) because the GitHub connector
+        // cannot push binary files; decode it here so every debug build
+        // (CI or local) has the same signature and can overlay-install.
+        // This is a public debug key for personal use only — never treat
+        // it as a release signature.
+        getByName("debug") {
+            val b64File = rootProject.file("debug.keystore.b64")
+            if (b64File.exists()) {
+                val decoded = rootProject.file(".xiaoan-debug.keystore")
+                decoded.writeBytes(
+                    Base64.getMimeDecoder().decode(b64File.readText())
+                )
+                storeFile = decoded
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
+        }
         if (!keystoreProperties.isEmpty) {
             create("release") {
                 storeFile = file(keystoreProperties.getProperty("storeFile"))
@@ -41,6 +61,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
