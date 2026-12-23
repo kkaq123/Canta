@@ -21,3 +21,5 @@ icon.html
 
 # Legacy app module build artifacts (module is not part of the build anymore)
 app/release/
+# 小安清理 decoded debug keystore (generated from debug.keystore.b64)
+.xiaoan-debug.keystore
